@@ -1,4 +1,4 @@
-"""Compares aspect mentions with the hand-labelled sentences in data/aspect_labels_*.csv.
+"""Compares aspect mentions with the labelled sentences in data/aspect_labels_*.csv.
 
 `python -m training.aspect_scoring` compares values of COMPLAINT_BELOW on the development labels
 and on training reviews. `training.evaluate` scores the chosen value on the test labels.

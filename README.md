@@ -4,6 +4,11 @@ A clothing shop gets hundreds of reviews and cannot read them all. This service 
 two questions: which customers are unhappy, and what are they unhappy about (fit and size, fabric and
 quality, colour and print, price, comfort, look and style). It works on one review or on a CSV file.
 
+- **What it does:** labels each review negative, mixed or positive, names the topics, marks the words that decided it, and
+  puts the most urgent reviews first.
+- **Who it helps:** an online shop that wants to answer unhappy customers first and see what to fix.
+- **Built with:** Python, FastAPI, scikit-learn, plain HTML and JavaScript, Docker, Railway.
+
 The model is small and trained in this repository. It needs no API key, no GPU and no paid service.
 
 **Live demo:** https://loose-threads-production-d601482b.up.railway.app
@@ -15,9 +20,42 @@ open at once, wait a little and refresh it. Please allow up to 5 minutes.
 
 ![Dashboard for a file of 100 reviews](docs/screenshot-file.png)
 
+## Quick start
+
+Python 3.12 is needed.
+
+```bash
+git clone https://github.com/nurlanbagishli10/task-5-end-to-end-ai.git
+cd task-5-end-to-end-ai
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app
+```
+
+Open http://127.0.0.1:8000. In "A file of reviews", press "Use the sample file" to see the dashboard: it
+holds 100 reviews drawn at random from the test set.
+
+With Docker:
+
+```bash
+docker build -t loose-threads .
+docker run --rm -p 8000:8000 loose-threads
+```
+
+Putting it online (Railway, Render, Hugging Face Spaces): [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Results
 
 Measured on 4,527 reviews of 230 products that the model never saw in training.
+
+| Term | Meaning |
+|---|---|
+| Accuracy | share of reviews labelled correctly |
+| Precision | of the reviews the model called negative, the share that really are |
+| Recall | of the reviews that really are negative, the share the model found |
+| F1, macro-F1 | F1 combines precision and recall; macro-F1 is its average over the three classes, so rare ones count too |
+| PR-AUC | how well the model puts negative reviews at the top of a list; 1 is perfect |
 
 | | This model | Always answering "positive" |
 |---|---|---|
@@ -46,7 +84,7 @@ unhappy customer still scores 0.770. Macro-F1 and PR-AUC show the difference.
 
 ### Beyond the random test set
 
-**Hand-written challenge set** ([data/challenge_set.csv](data/challenge_set.csv), 42 short texts, written
+**Challenge set** ([data/challenge_set.csv](data/challenge_set.csv), 42 short texts, written
 before the model was run on them): 25 correct.
 
 | Category | Correct | What happens |
@@ -67,9 +105,9 @@ department, and tested on that department. Macro-F1 without it / with it: Tops 0
 that last pair is mostly noise). It travels well between kinds of clothing. Products other than clothing
 were not tested.
 
-**Aspects.** Checked on 120 sentences from the test reviews, labelled by hand by the author of the keyword
-list. The sample is small, and one labeller who also wrote the rules is a source of bias, so read these as
-rough figures. The test sentences were labelled first; the keyword list was then adjusted only on training reviews.
+**Aspects.** Checked on 120 sentences from the test reviews, labelled one by one for this
+project. The sample is small, and the labels and the keyword list come from the same source, which can bias the
+result, so read these as rough figures. The test sentences were labelled first; the keyword list was then adjusted only on training reviews.
 
 | Sentences | Aspect found: precision / recall | Complaint found: precision / recall |
 |---|---|---|
@@ -87,29 +125,6 @@ One review takes 4.0 ms (median) and 5.2 ms (95th percentile) over HTTP, and a b
 come from a shared 4-core machine; in runs where other programs kept it busy, the same requests took 44 to 60 ms
 and 4 s. In Docker with half a CPU and a 512 MB limit, the server started in 2.8 s and used 206 MB after
 three simultaneous uploads of 5,000 rows.
-
-## Quick start
-
-Python 3.12 is needed.
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app
-```
-
-Open http://127.0.0.1:8000. In "A file of reviews", press "Use the sample file" to see the dashboard: it
-holds 100 reviews drawn at random from the test set.
-
-With Docker:
-
-```bash
-docker build -t loose-threads .
-docker run --rm -p 8000:8000 loose-threads
-```
-
-Putting it online (Railway, Render, Hugging Face Spaces): [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## API
 
@@ -217,7 +232,7 @@ analyzer/    text splitting, model wrapper, aspect rules, batch summary
 app/         FastAPI service, CSV reading and writing, the page in static/
 training/    data split, model comparison, evaluation, benchmark
 artifacts/   the trained model (1.5 MB) and its description
-data/        the reviews, the challenge set, the hand-labelled sentences
+data/        the reviews, the challenge set, the labelled sentences
 reports/     every number and figure quoted above
 tests/       pytest suite
 ```
