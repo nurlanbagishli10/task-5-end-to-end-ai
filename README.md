@@ -13,8 +13,7 @@ The model is small and trained in this repository. It needs no API key, no GPU a
 
 **Live demo:** https://loose-threads-production-d601482b.up.railway.app
 
-The server goes to sleep when nobody is using it, and the first visit wakes it up. If the page does not
-open at once, wait a little and refresh it. Please allow up to 5 minutes.
+The server goes to sleep when nobody is using it. The first visit wakes it up, which takes about 10 seconds.
 
 ![Result for one review: the words that pushed the prediction are underlined](docs/screenshot-one-review.png)
 
