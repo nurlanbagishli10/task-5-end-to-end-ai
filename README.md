@@ -6,7 +6,7 @@ quality, colour and print, price, comfort, look and style). It works on one revi
 
 The model is small and trained in this repository. It needs no API key, no GPU and no paid service.
 
-**Live demo:** LIVE_URL_PLACEHOLDER
+**Live demo:** https://loose-threads-production-d601482b.up.railway.app
 
 ![Result for one review: the words that pushed the prediction are underlined](docs/screenshot-one-review.png)
 
