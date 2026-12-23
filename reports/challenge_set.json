@@ -1,0 +1,389 @@
+{
+  "cases": 42,
+  "correct": 25,
+  "by_category": {
+    "plain": {
+      "cases": 5,
+      "correct": 5,
+      "unclear": 0
+    },
+    "negation": {
+      "cases": 6,
+      "correct": 4,
+      "unclear": 0
+    },
+    "softened": {
+      "cases": 5,
+      "correct": 1,
+      "unclear": 0
+    },
+    "sarcasm": {
+      "cases": 5,
+      "correct": 2,
+      "unclear": 0
+    },
+    "mixed_opinion": {
+      "cases": 5,
+      "correct": 4,
+      "unclear": 0
+    },
+    "typos": {
+      "cases": 4,
+      "correct": 3,
+      "unclear": 1
+    },
+    "very_short": {
+      "cases": 5,
+      "correct": 5,
+      "unclear": 0
+    },
+    "other_topic": {
+      "cases": 3,
+      "correct": 1,
+      "unclear": 0
+    },
+    "non_english": {
+      "cases": 4,
+      "correct": 0,
+      "unclear": 4
+    }
+  },
+  "all": [
+    {
+      "category": "plain",
+      "text": "Beautiful dress, fits perfectly and feels great.",
+      "expected": "positive",
+      "predicted": "positive",
+      "p_negative": 0.002,
+      "correct": true
+    },
+    {
+      "category": "plain",
+      "text": "Terrible quality. It ripped the first time I wore it.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.803,
+      "correct": true
+    },
+    {
+      "category": "plain",
+      "text": "The fabric is awful and it fits badly. Returned it.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.728,
+      "correct": true
+    },
+    {
+      "category": "plain",
+      "text": "I love these jeans and wear them every week.",
+      "expected": "positive",
+      "predicted": "positive",
+      "p_negative": 0.014,
+      "correct": true
+    },
+    {
+      "category": "plain",
+      "text": "It is okay, nothing special.",
+      "expected": "mixed",
+      "predicted": "mixed",
+      "p_negative": 0.242,
+      "correct": true
+    },
+    {
+      "category": "negation",
+      "text": "I did not like this sweater at all.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.63,
+      "correct": true
+    },
+    {
+      "category": "negation",
+      "text": "This is not flattering.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.614,
+      "correct": true
+    },
+    {
+      "category": "negation",
+      "text": "I would not recommend this top to anyone.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.511,
+      "correct": true
+    },
+    {
+      "category": "negation",
+      "text": "I have no complaints about this skirt.",
+      "expected": "positive",
+      "predicted": "positive",
+      "p_negative": 0.127,
+      "correct": true
+    },
+    {
+      "category": "negation",
+      "text": "The fabric does not feel cheap.",
+      "expected": "positive",
+      "predicted": "negative",
+      "p_negative": 0.722,
+      "correct": false
+    },
+    {
+      "category": "negation",
+      "text": "You will not regret buying this coat.",
+      "expected": "positive",
+      "predicted": "negative",
+      "p_negative": 0.231,
+      "correct": false
+    },
+    {
+      "category": "softened",
+      "text": "Not bad.",
+      "expected": "positive",
+      "predicted": "negative",
+      "p_negative": 0.583,
+      "correct": false
+    },
+    {
+      "category": "softened",
+      "text": "Not bad at all, I might get a second one.",
+      "expected": "positive",
+      "predicted": "negative",
+      "p_negative": 0.458,
+      "correct": false
+    },
+    {
+      "category": "softened",
+      "text": "Not as nice as I hoped, but wearable.",
+      "expected": "mixed",
+      "predicted": "mixed",
+      "p_negative": 0.253,
+      "correct": true
+    },
+    {
+      "category": "softened",
+      "text": "It could have been worse.",
+      "expected": "mixed",
+      "predicted": "negative",
+      "p_negative": 0.698,
+      "correct": false
+    },
+    {
+      "category": "softened",
+      "text": "Not the best, not the worst.",
+      "expected": "mixed",
+      "predicted": "negative",
+      "p_negative": 0.629,
+      "correct": false
+    },
+    {
+      "category": "sarcasm",
+      "text": "Great, another shirt that falls apart after one wash.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.547,
+      "correct": true
+    },
+    {
+      "category": "sarcasm",
+      "text": "Perfect if you want to look like a tent.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.442,
+      "correct": true
+    },
+    {
+      "category": "sarcasm",
+      "text": "Wow, so soft that it got holes in two days. Love that for me.",
+      "expected": "negative",
+      "predicted": "positive",
+      "p_negative": 0.027,
+      "correct": false
+    },
+    {
+      "category": "sarcasm",
+      "text": "Lovely colour, if you enjoy dyeing your entire laundry blue.",
+      "expected": "negative",
+      "predicted": "positive",
+      "p_negative": 0.102,
+      "correct": false
+    },
+    {
+      "category": "sarcasm",
+      "text": "I just adore paying full price for a dress with a broken zipper.",
+      "expected": "negative",
+      "predicted": "positive",
+      "p_negative": 0.062,
+      "correct": false
+    },
+    {
+      "category": "mixed_opinion",
+      "text": "Gorgeous colour but the fabric is thin and scratchy.",
+      "expected": "mixed",
+      "predicted": "mixed",
+      "p_negative": 0.382,
+      "correct": true
+    },
+    {
+      "category": "mixed_opinion",
+      "text": "The dress is beautiful, however it runs very small.",
+      "expected": "mixed",
+      "predicted": "mixed",
+      "p_negative": 0.079,
+      "correct": true
+    },
+    {
+      "category": "mixed_opinion",
+      "text": "Comfortable, but not worth the price.",
+      "expected": "mixed",
+      "predicted": "mixed",
+      "p_negative": 0.12,
+      "correct": true
+    },
+    {
+      "category": "mixed_opinion",
+      "text": "Love the print, hate the cut.",
+      "expected": "mixed",
+      "predicted": "positive",
+      "p_negative": 0.127,
+      "correct": false
+    },
+    {
+      "category": "mixed_opinion",
+      "text": "Pretty top although the sleeves are too short for me.",
+      "expected": "mixed",
+      "predicted": "mixed",
+      "p_negative": 0.071,
+      "correct": true
+    },
+    {
+      "category": "typos",
+      "text": "Teh fabrik is horible and it shrunk alot.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.26,
+      "correct": true
+    },
+    {
+      "category": "typos",
+      "text": "i luv this dres so much its perfact",
+      "expected": "positive",
+      "predicted": "positive",
+      "p_negative": 0.126,
+      "correct": true
+    },
+    {
+      "category": "typos",
+      "text": "very dissapointed, pore quality",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.319,
+      "correct": true
+    },
+    {
+      "category": "typos",
+      "text": "Beautful sweter, realy comfy",
+      "expected": "positive",
+      "predicted": "unclear",
+      "p_negative": 0.003,
+      "correct": false
+    },
+    {
+      "category": "very_short",
+      "text": "Love it",
+      "expected": "positive",
+      "predicted": "positive",
+      "p_negative": 0.002,
+      "correct": true
+    },
+    {
+      "category": "very_short",
+      "text": "Returned",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.563,
+      "correct": true
+    },
+    {
+      "category": "very_short",
+      "text": "Meh",
+      "expected": "mixed",
+      "predicted": "mixed",
+      "p_negative": 0.175,
+      "correct": true
+    },
+    {
+      "category": "very_short",
+      "text": "Too small",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.631,
+      "correct": true
+    },
+    {
+      "category": "very_short",
+      "text": "Perfect!",
+      "expected": "positive",
+      "predicted": "positive",
+      "p_negative": 0.0,
+      "correct": true
+    },
+    {
+      "category": "other_topic",
+      "text": "Delivery took five weeks and nobody answered my emails.",
+      "expected": "negative",
+      "predicted": "positive",
+      "p_negative": 0.098,
+      "correct": false
+    },
+    {
+      "category": "other_topic",
+      "text": "The parcel arrived with someone else's order inside.",
+      "expected": "negative",
+      "predicted": "negative",
+      "p_negative": 0.202,
+      "correct": true
+    },
+    {
+      "category": "other_topic",
+      "text": "Customer service was friendly and solved my problem quickly.",
+      "expected": "positive",
+      "predicted": "mixed",
+      "p_negative": 0.153,
+      "correct": false
+    },
+    {
+      "category": "non_english",
+      "text": "La tela es horrible y se rompió el primer día.",
+      "expected": "negative",
+      "predicted": "unclear",
+      "p_negative": 0.45,
+      "correct": false
+    },
+    {
+      "category": "non_english",
+      "text": "Das Kleid ist wunderschön und passt perfekt.",
+      "expected": "positive",
+      "predicted": "unclear",
+      "p_negative": 0.132,
+      "correct": false
+    },
+    {
+      "category": "non_english",
+      "text": "Parça çox keyfiyyətsizdir, pulumu geri istəyirəm.",
+      "expected": "negative",
+      "predicted": "unclear",
+      "p_negative": 0.144,
+      "correct": false
+    },
+    {
+      "category": "non_english",
+      "text": "Très jolie robe, je l'adore.",
+      "expected": "positive",
+      "predicted": "unclear",
+      "p_negative": 0.104,
+      "correct": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "departments": [
+    {
+      "department": "Tops",
+      "test_reviews": 1700,
+      "macro_f1_trained_without_it": 0.631,
+      "macro_f1_trained_with_it": 0.666
+    },
+    {
+      "department": "Dresses",
+      "test_reviews": 1533,
+      "macro_f1_trained_without_it": 0.644,
+      "macro_f1_trained_with_it": 0.662
+    },
+    {
+      "department": "Bottoms",
+      "test_reviews": 879,
+      "macro_f1_trained_without_it": 0.65,
+      "macro_f1_trained_with_it": 0.645
+    },
+    {
+      "department": "Intimate",
+      "test_reviews": 310,
+      "macro_f1_trained_without_it": 0.669,
+      "macro_f1_trained_with_it": 0.673
+    },
+    {
+      "department": "Jackets",
+      "test_reviews": 85,
+      "macro_f1_trained_without_it": 0.615,
+      "macro_f1_trained_with_it": 0.567
+    }
+  ]
+}

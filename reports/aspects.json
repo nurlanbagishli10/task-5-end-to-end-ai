@@ -1,0 +1,34 @@
+{
+  "1-3 star reviews": {
+    "sentences": 60,
+    "aspect_found": {
+      "precision": 0.817,
+      "recall": 0.906,
+      "labelled": 64,
+      "predicted": 71
+    },
+    "complaint_found": {
+      "precision": 0.844,
+      "recall": 0.711,
+      "labelled": 38,
+      "predicted": 32
+    },
+    "opinion_accuracy_when_aspect_found": 0.776
+  },
+  "any review": {
+    "sentences": 60,
+    "aspect_found": {
+      "precision": 0.816,
+      "recall": 0.87,
+      "labelled": 46,
+      "predicted": 49
+    },
+    "complaint_found": {
+      "precision": 0.6,
+      "recall": 0.5,
+      "labelled": 12,
+      "predicted": 10
+    },
+    "opinion_accuracy_when_aspect_found": 0.75
+  }
+}

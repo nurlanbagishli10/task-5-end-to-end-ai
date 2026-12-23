@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loose Threads: clothing review analyzer</title>
+  <meta name="description" content="Finds the unhappy clothing reviews and what they are unhappy about.">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="band">
+    <div class="wrap">
+      <h1>Loose Threads</h1>
+      <p>Finds the unhappy clothing reviews and what they are unhappy about.</p>
+      <div class="tabs" role="tablist" aria-label="What to analyse">
+        <button role="tab" id="tab-one" aria-controls="panel-one" aria-selected="true">One review</button>
+        <button role="tab" id="tab-many" aria-controls="panel-many" aria-selected="false" tabindex="-1">A file of reviews</button>
+        <button role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" tabindex="-1">About the model</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section role="tabpanel" id="panel-one" aria-labelledby="tab-one" class="split">
+      <form id="one-form" novalidate>
+        <label for="review">Customer review, in English</label>
+        <textarea id="review" rows="8" maxlength="5000" aria-describedby="one-error"></textarea>
+        <p class="error" id="one-error" role="alert"></p>
+        <button type="submit" class="primary">Analyse review</button>
+        <fieldset class="examples">
+          <legend>Or try one of these</legend>
+          <button type="button" class="example">The colour is gorgeous and the fabric feels soft, but it runs very small and the zipper broke on the second day.</button>
+          <button type="button" class="example">So comfortable! I wear it to work every week and always get compliments.</button>
+          <button type="button" class="example">Not worth the price. The material is thin and it shrunk after one wash.</button>
+        </fieldset>
+      </form>
+      <div id="one-result" class="result" aria-live="polite">
+        <p class="empty">The result appears here: how the customer feels, which words show it, and what they praise or complain about.</p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-many" aria-labelledby="tab-many" hidden>
+      <form id="many-form" class="upload" novalidate>
+        <div>
+          <label for="file">CSV file with one review per row</label>
+          <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" aria-describedby="many-hint many-error">
+        </div>
+        <div>
+          <label for="column">Review column (optional)</label>
+          <input type="text" id="column" placeholder="Found automatically" autocomplete="off">
+        </div>
+        <button type="submit" class="primary">Analyse file</button>
+        <button type="button" id="use-sample">Use the sample file</button>
+        <p class="hint" id="many-hint">Up to 5,000 rows and 5 MB. The file is analysed in memory and not kept. <a href="/static/sample-reviews.csv" download>Download the sample</a> to see the format.</p>
+        <p class="error" id="many-error" role="alert"></p>
+      </form>
+      <p id="many-status" role="status" class="status"></p>
+      <div id="many-result"></div>
+    </section>
+
+    <section role="tabpanel" id="panel-model" aria-labelledby="tab-model" hidden>
+      <div id="model-info"><p class="empty">Loading the model's test results.</p></div>
+    </section>
+  </main>
+</body>
+</html>

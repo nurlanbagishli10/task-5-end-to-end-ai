@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: loose-threads
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

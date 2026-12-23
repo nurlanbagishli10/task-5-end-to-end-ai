@@ -1,0 +1,8 @@
+# Only what the service needs goes into the image.
+*
+!analyzer
+!app
+!artifacts
+!reports/test_metrics.json
+!requirements.txt
+**/__pycache__

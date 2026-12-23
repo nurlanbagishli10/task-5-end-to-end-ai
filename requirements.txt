@@ -1,0 +1,11 @@
+# What the running service needs. The scikit-learn version must match the one in
+# artifacts/model_info.json; the app refuses to start otherwise.
+fastapi==0.168.4
+starlette==1.11.2
+pydantic==2.14.4
+uvicorn==0.58.0
+python-multipart==0.0.37
+scikit-learn==1.10.0
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0

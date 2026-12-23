@@ -1,0 +1,43 @@
+category,text,expected
+plain,"Beautiful dress, fits perfectly and feels great.",positive
+plain,"Terrible quality. It ripped the first time I wore it.",negative
+plain,"The fabric is awful and it fits badly. Returned it.",negative
+plain,"I love these jeans and wear them every week.",positive
+plain,"It is okay, nothing special.",mixed
+negation,"I did not like this sweater at all.",negative
+negation,"This is not flattering.",negative
+negation,"I would not recommend this top to anyone.",negative
+negation,"I have no complaints about this skirt.",positive
+negation,"The fabric does not feel cheap.",positive
+negation,"You will not regret buying this coat.",positive
+softened,"Not bad.",positive
+softened,"Not bad at all, I might get a second one.",positive
+softened,"Not as nice as I hoped, but wearable.",mixed
+softened,"It could have been worse.",mixed
+softened,"Not the best, not the worst.",mixed
+sarcasm,"Great, another shirt that falls apart after one wash.",negative
+sarcasm,"Perfect if you want to look like a tent.",negative
+sarcasm,"Wow, so soft that it got holes in two days. Love that for me.",negative
+sarcasm,"Lovely colour, if you enjoy dyeing your entire laundry blue.",negative
+sarcasm,"I just adore paying full price for a dress with a broken zipper.",negative
+mixed_opinion,"Gorgeous colour but the fabric is thin and scratchy.",mixed
+mixed_opinion,"The dress is beautiful, however it runs very small.",mixed
+mixed_opinion,"Comfortable, but not worth the price.",mixed
+mixed_opinion,"Love the print, hate the cut.",mixed
+mixed_opinion,"Pretty top although the sleeves are too short for me.",mixed
+typos,"Teh fabrik is horible and it shrunk alot.",negative
+typos,"i luv this dres so much its perfact",positive
+typos,"very dissapointed, pore quality",negative
+typos,"Beautful sweter, realy comfy",positive
+very_short,"Love it",positive
+very_short,"Returned",negative
+very_short,"Meh",mixed
+very_short,"Too small",negative
+very_short,"Perfect!",positive
+other_topic,"Delivery took five weeks and nobody answered my emails.",negative
+other_topic,"The parcel arrived with someone else's order inside.",negative
+other_topic,"Customer service was friendly and solved my problem quickly.",positive
+non_english,"La tela es horrible y se rompió el primer día.",negative
+non_english,"Das Kleid ist wunderschön und passt perfekt.",positive
+non_english,"Parça çox keyfiyyətsizdir, pulumu geri istəyirəm.",negative
+non_english,"Très jolie robe, je l'adore.",positive

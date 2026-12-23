@@ -1,0 +1,18 @@
+{
+  "machine": "Linux x86_64, 4 shared CPU cores",
+  "startup_seconds": 3.0,
+  "single_review_ms": {
+    "requests": 200,
+    "p50": 4.0,
+    "p95": 5.2
+  },
+  "batch_1000_reviews_seconds": {
+    "runs": 5,
+    "median": 0.41,
+    "slowest": 0.45
+  },
+  "memory_mb": {
+    "idle": 166,
+    "peak": 175
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "model": "logistic, words 1-2, alpha 1",
+  "labels": [
+    "negative",
+    "mixed",
+    "positive"
+  ],
+  "decision_weights": [
+    3.25,
+    3.5,
+    1.0
+  ],
+  "features": 48552,
+  "training_reviews": 18107,
+  "sklearn_version": "1.10.0",
+  "python_version": "3.12.3",
+  "sha256": "278ccfeabc63dc61bb479c15f6efaff8860243e58d24c7ed87a1e5c4929104f6"
+}

@@ -1,0 +1,205 @@
+/* Denim and topstitching: the band on top is the one decorative element, the rest stays quiet.
+   In the reviews, a loose dashed stitch marks words that read as unhappy, a solid one happy words. */
+:root {
+  color-scheme: light;
+  --denim: #24365c;
+  --stitch: #e8ae49;
+  --page: #eef1f5;
+  --surface: #ffffff;
+  --line: #d3d9e2;
+  --ink: #1b2740;
+  --ink-soft: #55617a;
+  --button: #24365c;
+  --button-ink: #ffffff;
+  --unhappy: #cb3536;
+  --mixed: #aab3c0;
+  --happy: #2370cd;
+  --on-mixed: #1b2740;
+  --unhappy-wash: #fbeaea;
+  --happy-wash: #e6f0fc;
+  --focus: #b06f00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --denim: #1d2c4d;
+    --page: #121826;
+    --surface: #1b2334;
+    --line: #36415a;
+    --ink: #e9edf5;
+    --ink-soft: #a7b1c5;
+    --button: #e8ae49;
+    --button-ink: #1b2334;
+    --unhappy: #dc4a4b;
+    --mixed: #77829a;
+    --happy: #3580dd;
+    --on-mixed: #ffffff;
+    --unhappy-wash: #40252f;
+    --happy-wash: #1f3557;
+    --focus: #e8ae49;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif;
+}
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+main.wrap { padding-block: 1.75rem 4rem; }
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 1.25rem; line-height: 1.3; }
+a { color: inherit; text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Header */
+.band { background: var(--denim); color: #fff; padding: 1.5rem 0 .35rem; }
+.band h1 { font-size: 2rem; line-height: 1.1; font-weight: 700; }
+.band p { margin-top: .35rem; color: #d5ddec; }
+.band :focus-visible { outline-color: var(--stitch); outline-offset: 2px; }
+.tabs { display: flex; gap: 1.75rem; margin-top: 1.25rem; }
+.tabs button {
+  border: 0;
+  border-radius: 0;
+  padding: .6rem 0 .75rem;
+  background: none;
+  color: #d5ddec;
+  border-bottom: 3px dashed transparent;
+}
+.tabs button:hover { color: #fff; }
+.tabs button[aria-selected="true"] { color: #fff; font-weight: 700; border-bottom-color: var(--stitch); }
+
+/* Controls */
+button, input, textarea, select { font: inherit; color: inherit; }
+button {
+  padding: .55rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--ink-soft); }
+button:disabled { opacity: .55; cursor: progress; }
+.primary { background: var(--button); color: var(--button-ink); border-color: var(--button); font-weight: 700; }
+label, legend { display: block; margin-bottom: .35rem; font-weight: 700; }
+textarea, input[type="text"], input[type="file"], select {
+  width: 100%;
+  padding: .55rem .7rem;
+  background: var(--surface);
+  border: 1px solid var(--ink-soft);
+  border-radius: 6px;
+}
+::file-selector-button { font: inherit; }
+textarea { resize: vertical; min-height: 9rem; }
+.error { color: var(--unhappy); font-weight: 700; }
+.error:not(:empty) { margin: .5rem 0; }
+.hint, .empty, .status { color: var(--ink-soft); }
+.empty { max-width: 46ch; }
+
+/* One review */
+.split { display: grid; gap: 2rem; }
+@media (min-width: 56rem) { .split { grid-template-columns: 5fr 7fr; gap: 3rem; } }
+.split .primary { margin-top: .75rem; }
+.examples { border: 0; margin: 1.75rem 0 0; padding: 0; }
+.example { display: block; width: 100%; margin-bottom: .5rem; text-align: left; line-height: 1.4; }
+.result { min-width: 0; }
+.result > * + * { margin-top: 1.5rem; }
+.verdict { font-size: 1.6rem; font-weight: 700; line-height: 1.25; }
+.review-text {
+  font-size: 1.25rem;
+  line-height: 1.9;
+  max-width: 62ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.word { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; }
+.word.down { text-decoration-style: dashed; text-decoration-color: var(--unhappy); }
+.word.up { text-decoration-style: solid; text-decoration-color: var(--happy); }
+.word.strong { font-weight: 700; }
+.word.strong.down { background: var(--unhappy-wash); }
+.word.strong.up { background: var(--happy-wash); }
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; color: var(--ink-soft); font-size: .95rem; }
+.notes { list-style: none; margin: .5rem 0 0; padding: 0; }
+.notes li { padding: .6rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.notes strong { margin-right: .5rem; }
+
+/* Sentiment bar: one whole split into parts */
+.bar { display: flex; gap: 2px; height: 28px; margin-bottom: .5rem; }
+.bar span {
+  display: flex;
+  align-items: center;
+  min-width: 3px;
+  padding-left: .5rem;
+  border-radius: 4px;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.bar span.thin { padding: 0; }
+.bar .mixed { color: var(--on-mixed); }
+.negative { --tone: var(--unhappy); }
+.mixed { --tone: var(--mixed); }
+.positive { --tone: var(--happy); }
+.unclear { --tone: transparent; }
+.bar span, .swatch { background: var(--tone); }
+.swatch { display: inline-block; width: .75rem; height: .75rem; margin-right: .4rem; border-radius: 3px; }
+.swatch.unclear { border: 1px solid var(--ink-soft); }
+
+/* A file of reviews */
+.upload { display: grid; gap: 1rem; align-items: end; }
+@media (min-width: 56rem) { .upload { grid-template-columns: 2fr 1.3fr auto auto; } }
+.upload .hint, .upload .error { grid-column: 1 / -1; }
+.status:not(:empty) { margin-top: 1.5rem; }
+.busy { opacity: .45; }
+#many-result > * { margin-top: 2.25rem; }
+.dashboard { display: grid; gap: 2.25rem; }
+@media (min-width: 56rem) { .dashboard { grid-template-columns: 5fr 7fr; gap: 3rem; } }
+.dashboard > * { min-width: 0; }
+.dashboard h2 { margin-bottom: .9rem; }
+.dashboard .hint { margin-top: .75rem; }
+.aspects { width: 100%; border-collapse: collapse; }
+.aspects th { padding: .35rem .5rem .35rem 0; text-align: left; font-weight: 400; vertical-align: middle; }
+.aspects thead th { color: var(--ink-soft); font-size: .95rem; }
+.aspects tbody tr { border-top: 1px solid var(--line); }
+.aspects tbody th { width: 9.5rem; }
+.aspects td { padding: .35rem .5rem .35rem 0; }
+.measure { display: flex; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+.measure i { display: block; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--tone); }
+.aspects button { width: 100%; padding: .3rem .5rem; text-align: left; border-color: transparent; background: none; text-decoration: underline; }
+.aspects button:hover { border-color: var(--line); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.toolbar h2 { flex: 1 1 14rem; align-self: center; }
+.toolbar label { font-size: .95rem; }
+.toolbar select { width: auto; min-width: 11rem; }
+.reviews { list-style: none; margin: 1rem 0; padding: 0; background: var(--surface); border-radius: 10px; }
+.reviews > li { padding: 1rem 1.25rem; }
+.reviews > li + li { border-top: 1px solid var(--line); }
+.reviews .head { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; font-weight: 700; }
+.reviews .head .hint { font-weight: 400; }
+.reviews .body { margin: .35rem 0 .5rem; max-width: 80ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reviews .body .word { line-height: 1.8; }
+.reviews button { padding: .3rem .7rem; font-size: .95rem; }
+
+/* About the model */
+#model-info { display: grid; gap: 2.25rem; max-width: 46rem; }
+#model-info h2 { margin-bottom: .75rem; }
+.scroll { overflow-x: auto; }
+.figures { width: 100%; border-collapse: collapse; }
+.figures th, .figures td { padding: .5rem 1rem .5rem 0; border-top: 1px solid var(--line); text-align: left; }
+.figures thead th { border-top: 0; color: var(--ink-soft); font-weight: 400; }
+.figures tbody th { font-weight: 400; }
+.figures td { font-variant-numeric: tabular-nums; }
+#model-info ul { margin: 0; padding-left: 1.2rem; }
+
+@media (max-width: 30rem) {
+  .tabs { gap: 1.1rem; }
+  .aspects tbody th { width: 7.5rem; }
+  .toolbar > *, .toolbar select { width: 100%; }
+}
+@media (forced-colors: active) {
+  .bar span, .swatch, .measure i { forced-color-adjust: none; }
+}

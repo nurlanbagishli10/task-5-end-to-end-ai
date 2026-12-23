@@ -1,0 +1,117 @@
+{
+  "test_reviews": 4527,
+  "test_products": 230,
+  "model": {
+    "accuracy": 0.83,
+    "macro_f1": 0.66,
+    "macro_f1_95_interval": [
+      0.64,
+      0.677
+    ],
+    "per_class": {
+      "negative": {
+        "precision": 0.623,
+        "recall": 0.506,
+        "f1-score": 0.559,
+        "reviews": 474
+      },
+      "mixed": {
+        "precision": 0.426,
+        "recall": 0.582,
+        "f1-score": 0.492,
+        "reviews": 565
+      },
+      "positive": {
+        "precision": 0.947,
+        "recall": 0.914,
+        "f1-score": 0.93,
+        "reviews": 3488
+      }
+    },
+    "pr_auc_negative": 0.634
+  },
+  "majority_baseline": {
+    "accuracy": 0.77,
+    "macro_f1": 0.29,
+    "pr_auc_negative": 0.105
+  },
+  "confusion_matrix": {
+    "rows_true_columns_predicted": [
+      "negative",
+      "mixed",
+      "positive"
+    ],
+    "counts": [
+      [
+        240,
+        192,
+        42
+      ],
+      [
+        98,
+        329,
+        138
+      ],
+      [
+        47,
+        252,
+        3189
+      ]
+    ]
+  },
+  "calibration_negative": {
+    "expected_calibration_error": 0.033,
+    "bins": [
+      {
+        "reviews": 3314,
+        "mean_predicted": 0.026,
+        "observed": 0.008
+      },
+      {
+        "reviews": 469,
+        "mean_predicted": 0.143,
+        "observed": 0.16
+      },
+      {
+        "reviews": 262,
+        "mean_predicted": 0.25,
+        "observed": 0.328
+      },
+      {
+        "reviews": 192,
+        "mean_predicted": 0.346,
+        "observed": 0.464
+      },
+      {
+        "reviews": 116,
+        "mean_predicted": 0.448,
+        "observed": 0.621
+      },
+      {
+        "reviews": 86,
+        "mean_predicted": 0.545,
+        "observed": 0.663
+      },
+      {
+        "reviews": 60,
+        "mean_predicted": 0.645,
+        "observed": 0.75
+      },
+      {
+        "reviews": 18,
+        "mean_predicted": 0.733,
+        "observed": 0.778
+      },
+      {
+        "reviews": 10,
+        "mean_predicted": 0.844,
+        "observed": 1.0
+      }
+    ]
+  },
+  "most_urgent_100": {
+    "rated_1_or_2": 73,
+    "rated_1_to_3": 94
+  },
+  "flagged_unclear": 0
+}
